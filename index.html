@@ -3,242 +3,256 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GENIUS 98 | حدس‌بزن</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GENIUS 98</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 10%,#25205c,transparent 40%),radial-gradient(circle at 90% 80%,#511c58,transparent 40%),#080b1b;color:white;font-family:Vazirmatn,Tahoma,sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:45px 45px;opacity:.22;animation:stars 30s linear infinite}
-@keyframes stars{to{background-position:300px 300px}}
-main{width:min(720px,92%);margin:25px auto;position:relative}
-header{text-align:center;padding:20px}
-.logo{font-size:clamp(38px,9vw,65px);font-weight:900;background:linear-gradient(90deg,#4deaff,#fff,#ff55d8);background-clip:text;color:transparent}
-header p{color:#aab5d7}
-.card{background:#151c39ed;border:1px solid #49527c;border-radius:25px;padding:25px;margin-bottom:20px;box-shadow:0 15px 50px #0008}
-h2{margin-top:0}
-.muted{color:#aab5d7;line-height:2}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 10%,#30205b,#090d20 55%,#050711);color:#f5f3ff;font-family:Tahoma,Arial,sans-serif;padding:22px}
+main{max-width:650px;margin:auto}
+h1{text-align:center;font-size:38px;background:linear-gradient(90deg,#52e7ff,#d68aff);color:transparent;background-clip:text}
+.sub{text-align:center;color:#b9b5d8;margin-bottom:28px}
+.card{background:#171b38eF;border:1px solid #55527c;border-radius:25px;padding:24px;margin:18px 0;box-shadow:0 12px 35px #0005}
+button{border:0;border-radius:15px;padding:15px 19px;margin:5px;background:linear-gradient(100deg,#42dff5,#a978ff);font-size:16px;font-weight:bold;color:#10152b;cursor:pointer}
+button.secondary{background:#292d50;color:white;border:1px solid #555b88}
+button:disabled{opacity:.4}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.answers button{margin:0}
+.small{color:#b5b5d1;font-size:13px;line-height:2}
+.progress{height:8px;background:#303451;border-radius:9px;overflow:hidden;margin:15px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#43e4fa,#c17aff);width:0}
+#photo{max-width:100%;max-height:260px;border-radius:18px;display:none;margin:15px auto}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #666;background:#0d1229;color:white;font-size:16px;margin:8px 0}
+.center{text-align:center}
 .hide{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-button{font-family:inherit;cursor:pointer;color:white}
-.choice,.answer,.secondary{background:#20294c;border:1px solid #465482;border-radius:15px;padding:16px;font-size:16px;font-weight:800;transition:.2s}
-.choice:hover,.answer:hover,.secondary:hover{border-color:#4deaff;transform:translateY(-2px)}
-.choice{font-size:18px;padding:22px 8px}
-.choice span{display:block;font-size:30px;margin-bottom:8px}
-.primary{border:0;border-radius:14px;padding:14px 24px;font-size:17px;font-weight:900;color:#071124;background:linear-gradient(100deg,#4deaff,#b17bff)}
-.top{display:flex;justify-content:space-between;color:#aab5d7;font-size:13px}
-.progress{height:8px;background:#303958;border-radius:20px;margin:17px 0;overflow:hidden}
-.bar{height:100%;width:0;background:linear-gradient(90deg,#4deaff,#ff55d8);transition:.3s}
-.question{font-size:clamp(21px,5vw,29px);font-weight:800;line-height:1.9;text-align:center;padding:20px 0;min-height:120px}
-.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.answer{font-size:18px}
-.answer:last-child{grid-column:1/-1}
-.result{text-align:center}
-.result img{width:min(300px,100%);height:230px;object-fit:contain;background:#0b1025;border-radius:17px;margin:15px auto;border:1px solid #39466d}
-.name{font-size:30px;font-weight:900;color:#4deaff}
-.small{font-size:13px;color:#aab5d7}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
-button:active{transform:scale(.97)}
-footer{text-align:center;color:#68749c;padding:20px;font-size:12px}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.answer:last-child{grid-column:auto}.card{padding:19px}}
 </style>
 </head>
 <body>
 <main>
-<header>
-<div class="logo">GENIUS 98 ✦</div>
-<p>تو فکر کن، من کشفش می‌کنم!</p>
-</header>
+<h1>✦ GENIUS 98</h1>
+<p class="sub">تو فکر کن، من کشفش می‌کنم!</p>
 
-<section class="card" id="home">
-<h2>🧠 چی توی ذهنت انتخاب کردی؟</h2>
-<p class="muted">یک مورد را انتخاب کن و اسمش را به من نگو. من با سؤال‌های هوشمندانه سعی می‌کنم پیدایش کنم.</p>
-<div class="grid">
-<button class="choice" onclick="start('animal')"><span>🐾</span>حیوانات و حشرات</button>
-<button class="choice" onclick="start('real')"><span>👤</span>شخصیت واقعی</button>
-<button class="choice" onclick="start('fiction')"><span>🦸</span>شخصیت کارتونی و خیالی</button>
-<button class="choice" onclick="start('all')"><span>🌌</span>همه شخصیت‌ها و حیوانات</button>
+<section class="card" id="start">
+<h2>🎮 آماده‌ای؟</h2>
+<p>به یک حیوان یا شخصیت فکر کن. من با سؤال‌های هوشمند سعی می‌کنم پیدایش کنم.</p>
+<p class="small">این نسخه یک پایگاه اطلاعاتی نمونه دارد؛ ممکن است همهٔ موجودات و شخصیت‌ها را نشناسد.</p>
+<div class="answers">
+<button onclick="startGame('all')">همه موارد</button>
+<button onclick="startGame('animal')">حیوانات</button>
+<button onclick="startGame('real')">شخصیت واقعی</button>
+<button onclick="startGame('fiction')">شخصیت خیالی</button>
 </div>
-<p class="small">برای بهترین نتیجه، پاسخ‌ها را با دقت انتخاب کن.</p>
 </section>
 
 <section class="card hide" id="game">
-<div class="top">
-<span id="number">سؤال ۱</span>
-<span id="remaining"></span>
-</div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="question" id="question"></div>
+<p class="small" id="counter"></p>
+<div class="progress"><span id="bar"></span></div>
+<h2 id="question"></h2>
 <div class="answers">
-<button class="answer" onclick="reply('yes')">بله</button>
-<button class="answer" onclick="reply('no')">خیر</button>
-<button class="answer" onclick="reply('unknown')">نمی‌دانم</button>
-<button class="answer" onclick="reply('maybe')">تقریباً</button>
+<button onclick="answer('yes')">بله</button>
+<button onclick="answer('no')">خیر</button>
+<button class="secondary" onclick="answer('unknown')">نمی‌دانم</button>
+<button class="secondary" onclick="answer('almost')">تقریباً</button>
 </div>
-<p class="small" style="text-align:center">سؤال‌ها بر اساس جواب‌های قبلی انتخاب می‌شوند.</p>
+<p class="small" id="hint">برای پاسخ عجله نکن؛ دقیق‌ترین گزینه را انتخاب کن.</p>
 </section>
 
-<section class="card result hide" id="result">
-<div style="font-size:45px">🔮</div>
-<h2>حدس من اینه که...</h2>
-<div class="name" id="guess"></div>
-<img id="photo" class="hide" alt="تصویر گزینه حدس زده شده">
-<p class="muted" id="confidence"></p>
-<div class="actions">
-<button class="primary" onclick="correct()">درسته! 🎉</button>
-<button class="secondary" onclick="wrong()">نه، اشتباهه</button>
-</div>
-<div id="feedback" class="hide">
-<p class="muted">ممنون! جواب درست را می‌توانی بنویسی:</p>
-<input id="correctName" placeholder="نام جواب درست" style="width:100%;padding:13px;border-radius:12px;background:#090f24;color:white;border:1px solid #465482;font:inherit">
-<button class="primary" style="margin-top:12px" onclick="saveFeedback()">ثبت پاسخ</button>
-</div>
+<section class="card hide center" id="result">
+<h2 id="resultTitle"></h2>
+<img id="photo" alt="تصویر گزینه حدس‌زده‌شده">
+<h2 id="guess"></h2>
+<p id="confidence" class="small"></p>
+<p id="resultText"></p>
+<button onclick="confirmGuess(true)">درست گفتی!</button>
+<button class="secondary" onclick="confirmGuess(false)">اشتباه حدس زدی</button>
+<button class="secondary" onclick="restart()">بازی دوباره</button>
 </section>
 
-<section class="card hide" id="finish">
-<h2>🎉 آفرین!</h2>
-<p class="muted" id="finishText"></p>
-<button class="primary" onclick="location.reload()">بازی دوباره</button>
+<section class="card hide" id="correction">
+<h3>پس جواب درست چه بود؟</h3>
+<p class="small">جوابت را ثبت می‌کنیم تا بتوانیم بعداً پایگاه اطلاعاتی را گسترش دهیم.</p>
+<input id="correctName" placeholder="نام حیوان یا شخصیت">
+<button onclick="saveCorrection()">ثبت جواب</button>
+<p id="saved" class="small"></p>
+<button class="secondary" onclick="restart()">شروع بازی جدید</button>
 </section>
-<footer>GENIUS 98 | بازی حدس هوشمند</footer>
+
+<p class="small center">GENIUS 98 | نسخه آزمایشی هوشمند</p>
 </main>
 
 <script>
-const data=[
-['گربه','animal','Cat',['جانور است','پستاندار است','گوشت‌خوار است','چهار پا دارد','معمولاً اهلی است','صدای میو می‌دهد']],
-['سگ','animal','Dog',['جانور است','پستاندار است','گوشت‌خوار است','چهار پا دارد','معمولاً اهلی است','صدای واق واق می‌دهد']],
-['شیر','animal','Lion',['جانور است','پستاندار است','گوشت‌خوار است','چهار پا دارد','گربه‌سان است','یال دارد']],
-['ببر','animal','Tiger',['جانور است','پستاندار است','گوشت‌خوار است','چهار پا دارد','گربه‌سان است','خط‌خطی است']],
-['فیل','animal','Elephant',['جانور است','پستاندار است','گیاه‌خوار است','چهار پا دارد','خرطوم دارد','جثه بزرگی دارد']],
-['زرافه','animal','Giraffe',['جانور است','پستاندار است','گیاه‌خوار است','چهار پا دارد','گردن بلندی دارد','در آفریقا زندگی می‌کند']],
-['اسب','animal','Horse',['جانور است','پستاندار است','گیاه‌خوار است','چهار پا دارد','معمولاً اهلی است','سم دارد']],
-['دلفین','animal','Dolphin',['جانور است','پستاندار است','آبزی است','گوشت‌خوار است','باهوش است']],
-['کوسه','animal','Shark',['جانور است','آبزی است','ماهی است','گوشت‌خوار است','دندان‌های تیز دارد']],
-['نهنگ','animal','Whale',['جانور است','پستاندار است','آبزی است','جثه بزرگی دارد']],
-['مار','animal','Snake',['جانور است','خزنده است','خون‌سرد است','پا ندارد','بدن فلس‌دار دارد']],
-['تمساح','animal','Crocodile',['جانور است','خزنده است','خون‌سرد است','گوشت‌خوار است','آبزی است','دندان‌های تیز دارد']],
-['لاک‌پشت','animal','Turtle',['جانور است','خزنده است','خون‌سرد است','بدن فلس‌دار دارد','لاک دارد']],
-['قورباغه','animal','Frog',['جانور است','دوزیست است','خون‌سرد است','جهش می‌کند','پوست مرطوب دارد']],
-['عقاب','animal','Eagle',['جانور است','پرنده است','مهره‌دار است','پرواز می‌کند','شکارچی است']],
-['پنگوئن','animal','Penguin',['جانور است','پرنده است','مهره‌دار است','پرواز نمی‌کند','شنا می‌کند']],
-['طوطی','animal','Parrot',['جانور است','پرنده است','پرواز می‌کند','منقار دارد','می‌تواند صدا تقلید کند']],
-['پروانه','animal','Butterfly',['جانور است','حشره است','شش پا دارد','بال دارد','دگردیسی دارد']],
-['مورچه','animal','Ant',['جانور است','حشره است','شش پا دارد','زندگی گروهی دارد']],
-['زنبور','animal','Bee',['جانور است','حشره است','شش پا دارد','بال دارد','عسل تولید می‌کند','نیش دارد']],
-['عنکبوت','animal','Spider',['جانور است','بندپا است','هشت پا دارد','حشره نیست','تار می‌تند']],
-['سوسک','animal','Cockroach',['جانور است','حشره است','شش پا دارد','بدن سخت دارد']],
-['پشه','animal','Mosquito',['جانور است','حشره است','شش پا دارد','بال دارد','نیش می‌زند']],
-['اختاپوس','animal','Octopus',['جانور است','آبزی است','بی‌مهره است','هشت بازو دارد']],
-['باب اسفنجی','fiction','SpongeBob SquarePants',['شخصیت خیالی است','کارتونی است','زرد رنگ است','زیر آب زندگی می‌کند','در انیمیشن حضور دارد']],
-['پاتریک','fiction','Patrick Star',['شخصیت خیالی است','کارتونی است','صورتی رنگ است','زیر آب زندگی می‌کند','در انیمیشن باب اسفنجی حضور دارد']],
-['بتمن','fiction','Batman',['شخصیت خیالی است','قهرمان است','در کمیک حضور دارد','لباس مخصوص دارد','ابرقدرت ندارد']],
-['سوپرمن','fiction','Superman',['شخصیت خیالی است','قهرمان است','قدرت فراطبیعی دارد','پرواز می‌کند','در کمیک حضور دارد']],
-['میکی موس','fiction','Mickey Mouse',['شخصیت خیالی است','کارتونی است','موش است','در انیمیشن حضور دارد']],
-['شرک','fiction','Shrek',['شخصیت خیالی است','کارتونی است','غول است','سبز رنگ است','در انیمیشن حضور دارد']],
-['هری پاتر','fiction','Harry Potter',['شخصیت خیالی است','در کتاب حضور دارد','جادوگر است','عینک دارد','در فیلم حضور دارد']],
-['السا','fiction','Elsa Frozen',['شخصیت خیالی است','کارتونی است','قدرت جادویی دارد','دختر است','در انیمیشن حضور دارد']],
-['ماریو','fiction','Mario Nintendo',['شخصیت خیالی است','در بازی ویدیویی حضور دارد','کلاه دارد','سبیل دارد']],
-['سونیک','fiction','Sonic the Hedgehog',['شخصیت خیالی است','در بازی ویدیویی حضور دارد','سریع می‌دود','آبی رنگ است']],
-['مرد عنکبوتی','fiction','Spider-Man',['شخصیت خیالی است','قهرمان است','در کمیک حضور دارد','قدرت فراطبیعی دارد','تار می‌زند']],
-['شخصیت جوکر','fiction','Joker DC Comics',['شخصیت خیالی است','در کمیک حضور دارد','شخصیت منفی است','لبخند معروف دارد']],
-['کریستیانو رونالدو','real','Cristiano Ronaldo',['شخص واقعی است','ورزشکار است','فوتبالیست است','اهل پرتغال است','مرد است']],
-['لیونل مسی','real','Lionel Messi',['شخص واقعی است','ورزشکار است','فوتبالیست است','اهل آرژانتین است','مرد است']],
-['نیمار','real','Neymar',['شخص واقعی است','ورزشکار است','فوتبالیست است','اهل برزیل است','مرد است']],
-['کیلیان امباپه','real','Kylian Mbappe',['شخص واقعی است','ورزشکار است','فوتبالیست است','اهل فرانسه است','مرد است']],
-['آلبرت اینشتین','real','Albert Einstein',['شخص واقعی است','دانشمند است','فیزیکدان است','مرد است']],
-['ماری کوری','real','Marie Curie',['شخص واقعی است','دانشمند است','شیمی‌دان است','زن است']],
-['مستر بین','real','Rowan Atkinson',['شخص واقعی است','بازیگر است','کمدین است','مرد است']],
-['تام کروز','real','Tom Cruise',['شخص واقعی است','بازیگر است','مرد است']],
-['مایکل جکسون','real','Michael Jackson',['شخص واقعی است','خواننده است','موسیقی‌دان است','مرد است']],
-['تیلور سوئیفت','real','Taylor Swift',['شخص واقعی است','خواننده است','موسیقی‌دان است','زن است']],
-['امباپه','real','Kylian Mbappe',['شخص واقعی است','ورزشکار است','فوتبالیست است','مرد است']]
+const entities = [
+{name:"خرس",cat:"animal",wiki:"Bear",t:{fur:1,mammal:1,wild:1,claws:1,large:1,water:0,fly:0,stripes:0,spots:0,pet:0}},
+{name:"ببر",cat:"animal",wiki:"Tiger",t:{fur:1,mammal:1,wild:1,claws:1,large:1,water:0,fly:0,stripes:1,spots:0,pet:0}},
+{name:"شیر",cat:"animal",wiki:"Lion",t:{fur:1,mammal:1,wild:1,claws:1,large:1,water:0,fly:0,stripes:0,spots:0,pet:0}},
+{name:"فیل",cat:"animal",wiki:"Elephant",t:{fur:0,mammal:1,wild:1,claws:0,large:1,water:0,fly:0,stripes:0,spots:0,pet:0}},
+{name:"گرگ",cat:"animal",wiki:"Wolf",t:{fur:1,mammal:1,wild:1,claws:1,large:0,water:0,fly:0,stripes:0,spots:0,pet:0}},
+{name:"روباه",cat:"animal",wiki:"Fox",t:{fur:1,mammal:1,wild:1,claws:1,large:0,water:0,fly:0,stripes:0,spots:0,pet:0}},
+{name:"خرگوش",cat:"animal",wiki:"Rabbit",t:{fur:1,mammal:1,wild:0,claws:0,large:0,water:0,fly:0,stripes:0,spots:0,pet:1}},
+{name:"دلفین",cat:"animal",wiki:"Dolphin",t:{fur:0,mammal:1,wild:1,claws:0,large:1,water:1,fly:0,stripes:0,spots:0,pet:0}},
+{name:"کوسه",cat:"animal",wiki:"Shark",t:{fur:0,mammal:0,wild:1,claws:0,large:1,water:1,fly:0,stripes:0,spots:0,pet:0}},
+{name:"عقاب",cat:"animal",wiki:"Eagle",t:{fur:0,mammal:0,wild:1,claws:1,large:0,water:0,fly:1,stripes:0,spots:0,pet:0}},
+{name:"پنگوئن",cat:"animal",wiki:"Penguin",t:{fur:0,mammal:0,wild:1,claws:0,large:0,water:1,fly:0,stripes:0,spots:0,pet:0}},
+{name:"تمساح",cat:"animal",wiki:"Crocodile",t:{fur:0,mammal:0,wild:1,claws:1,large:1,water:1,fly:0,stripes:0,spots:0,pet:0}},
+{name:"مار",cat:"animal",wiki:"Snake",t:{fur:0,mammal:0,wild:1,claws:0,large:0,water:0,fly:0,stripes:0,spots:0,pet:0}},
+{name:"پروانه",cat:"animal",wiki:"Butterfly",t:{fur:0,mammal:0,wild:0,claws:0,large:0,water:0,fly:1,stripes:0,spots:1,pet:0}},
+{name:"اسب",cat:"animal",wiki:"Horse",t:{fur:1,mammal:1,wild:0,claws:0,large:1,water:0,fly:0,stripes:0,spots:0,pet:1}},
+{name:"گربه",cat:"animal",wiki:"Cat",t:{fur:1,mammal:1,wild:0,claws:1,large:0,water:0,fly:0,stripes:0,spots:0,pet:1}},
+{name:"سگ",cat:"animal",wiki:"Dog",t:{fur:1,mammal:1,wild:0,claws:0,large:0,water:0,fly:0,stripes:0,spots:0,pet:1}},
+{name:"تی‌رکس",cat:"animal",wiki:"Tyrannosaurus",t:{fur:0,mammal:0,wild:1,claws:1,large:1,water:0,fly:0,stripes:0,spots:0,pet:0}},
+{name:"کریستیانو رونالدو",cat:"real",wiki:"Cristiano Ronaldo",t:{human:1,real:1,sport:1,football:1,singer:0,actor:0,hero:0,animated:0}},
+{name:"لیونل مسی",cat:"real",wiki:"Lionel Messi",t:{human:1,real:1,sport:1,football:1,singer:0,actor:0,hero:0,animated:0}},
+{name:"آلبرت اینشتین",cat:"real",wiki:"Albert Einstein",t:{human:1,real:1,sport:0,football:0,singer:0,actor:0,hero:0,animated:0}},
+{name:"تیلور سوئیفت",cat:"real",wiki:"Taylor Swift",t:{human:1,real:1,sport:0,football:0,singer:1,actor:0,hero:0,animated:0}},
+{name:"مرد عنکبوتی",cat:"fiction",wiki:"Spider-Man",t:{human:1,real:0,sport:0,football:0,singer:0,actor:0,hero:1,animated:0}},
+{name:"بتمن",cat:"fiction",wiki:"Batman",t:{human:1,real:0,sport:0,football:0,singer:0,actor:0,hero:1,animated:0}},
+{name:"السـا",cat:"fiction",wiki:"Elsa (Frozen)",t:{human:1,real:0,sport:0,football:0,singer:0,actor:0,hero:0,animated:1}},
+{name:"باب اسفنجی",cat:"fiction",wiki:"SpongeBob SquarePants",t:{human:0,real:0,sport:0,football:0,singer:0,actor:0,hero:0,animated:1}},
+{name:"پیکاچو",cat:"fiction",wiki:"Pikachu",t:{human:0,real:0,sport:0,football:0,singer:0,actor:0,hero:0,animated:1}},
+{name:"هری پاتر",cat:"fiction",wiki:"Harry Potter",t:{human:1,real:0,sport:0,football:0,singer:0,actor:0,hero:1,animated:0}},
+{name:"شرک",cat:"fiction",wiki:"Shrek",t:{human:0,real:0,sport:0,football:0,singer:0,actor:0,hero:0,animated:1}}
 ];
 
-const traits=[...new Set(data.flatMap(x=>x[3]))];
-let pool=[],asked=[],current=null,turn=0,category='all',audio=null,music=true;
+const questions = [
+["fur","آیا بدنش مو یا خز دارد؟"],
+["mammal","آیا پستاندار است؟"],
+["wild","آیا در طبیعت وحشی زندگی می‌کند؟"],
+["claws","آیا چنگال دارد؟"],
+["large","آیا جثهٔ بزرگی دارد؟"],
+["water","آیا بیشتر در آب زندگی می‌کند؟"],
+["fly","آیا می‌تواند پرواز کند؟"],
+["stripes","آیا روی بدنش خط‌های راه‌راه دارد؟"],
+["spots","آیا روی بدنش خال یا لکه دارد؟"],
+["pet","آیا می‌تواند حیوان خانگی باشد؟"],
+["human","آیا شبیه انسان است؟"],
+["real","آیا یک موجود یا شخص واقعی است؟"],
+["sport","آیا به ورزش معروف است؟"],
+["football","آیا با فوتبال ارتباط دارد؟"],
+["singer","آیا خواننده است؟"],
+["actor","آیا بازیگر است؟"],
+["hero","آیا قهرمان یا ابرقهرمان است؟"],
+["animated","آیا شخصیت انیمیشنی یا کارتونی است؟"]
+];
 
-const $=id=>document.getElementById(id);
-function panel(id){['home','game','result','finish'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
-function start(c){
-category=c;
-pool=data.filter(x=>c==='all'||x[1]===c);
-asked=[];turn=0;
-panel('game');
-nextQuestion();
+let candidates=[], asked=[], answersLog=[], current=null, lastGuess=null, questionCount=0;
+
+function startGame(category){
+ candidates=entities.filter(e=>category==="all"||e.cat===category);
+ asked=[];answersLog=[];questionCount=0;
+ document.getElementById("start").classList.add("hide");
+ document.getElementById("result").classList.add("hide");
+ document.getElementById("correction").classList.add("hide");
+ document.getElementById("game").classList.remove("hide");
+ nextQuestion();
 }
+
+function score(e){
+ let s=0;
+ for(const a of answersLog){
+  const v=e.t[a.key];
+  if(v===undefined) continue;
+  if(a.answer==="yes") s+=Math.log(v?0.93:0.07);
+  if(a.answer==="no") s+=Math.log(v?0.07:0.93);
+  if(a.answer==="almost") s+=Math.log(v?0.65:0.35);
+ }
+ return s;
+}
+
+function distribution(){
+ const vals=candidates.map(e=>({e,s:score(e)}));
+ const max=Math.max(...vals.map(x=>x.s));
+ const weights=vals.map(x=>Math.exp(x.s-max));
+ const total=weights.reduce((a,b)=>a+b,0)||1;
+ return vals.map((x,i)=>({...x,p:weights[i]/total})).sort((a,b)=>b.p-a.p);
+}
+
+function entropy(probs){
+ return -probs.reduce((s,p)=>s+(p>0?p*Math.log2(p):0),0);
+}
+
+function chooseQuestion(){
+ let best=null,bestGain=-1;
+ const dist=distribution();
+ for(const [key,label] of questions){
+  if(asked.includes(key)) continue;
+  let yes=0,no=0;
+  for(const item of dist){
+   if(item.e.t[key]===1) yes+=item.p;
+   else if(item.e.t[key]===0) no+=item.p;
+  }
+  const known=yes+no;
+  if(known<0.01) continue;
+  const before=entropy(dist.map(x=>x.p));
+  const after=(yes/known)*entropy(dist.filter(x=>x.e.t[key]===1).map(x=>x.p))+
+              (no/known)*entropy(dist.filter(x=>x.e.t[key]===0).map(x=>x.p));
+  const gain=(before-after)*known;
+  if(gain>bestGain){bestGain=gain;best={key,label};}
+ }
+ return best;
+}
+
 function nextQuestion(){
-if(pool.length<=1){showGuess();return}
-let options=traits.filter(t=>!asked.includes(t)).map(t=>{
-let yes=pool.filter(x=>x[3].includes(t)).length;
-let no=pool.length-yes;
-return {t,score:Math.min(yes,no)};
-}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
-if(!options.length){showGuess();return}
-current=options[0].t;
-asked.push(current);
-turn++;
-$('number').textContent='سؤال '+turn;
-$('remaining').textContent=pool.length+' گزینه احتمالی';
-$('bar').style.width=Math.min(100,asked.length/traits.length*100)+'%';
-$('question').textContent='آیا انتخابت «'+current+'»؟';
-if(music)beep();
+ const dist=distribution();
+ const top=dist[0];
+ const enough=questionCount>=10;
+ if(enough && (dist.length===1 || (top && top.p>=0.78))){
+  showResult(top);return;
+ }
+ current=chooseQuestion();
+ if(!current){
+  showResult(top);return;
+ }
+ document.getElementById("question").textContent=current.label;
+ document.getElementById("counter").textContent="سؤال شمارهٔ "+(questionCount+1)+" | حداقل ۱۰ سؤال";
+ document.getElementById("bar").style.width=Math.min(100,questionCount/10*100)+"%";
 }
-function reply(v){
-if(!current)return;
-if(v==='yes')pool=pool.filter(x=>x[3].includes(current));
-if(v==='no')pool=pool.filter(x=>!x[3].includes(current));
-current=null;
-if(pool.length===0){
-$('question').textContent='پاسخ‌ها با هم جور درنیامدند! شاید یکی از جواب‌ها اشتباه بوده. بازی را دوباره شروع کن.';
-$('answers').innerHTML='<button class="answer" onclick="location.reload()">شروع دوباره</button>';
-return;
+
+function answer(value){
+ if(!current)return;
+ asked.push(current.key);
+ if(value!=="unknown") answersLog.push({key:current.key,answer:value});
+ questionCount++;
+ nextQuestion();
 }
-nextQuestion();
+
+function showResult(item){
+ if(!item){restart();return;}
+ lastGuess=item.e;
+ document.getElementById("game").classList.add("hide");
+ document.getElementById("result").classList.remove("hide");
+ document.getElementById("resultTitle").textContent="حدس من اینه که...";
+ document.getElementById("guess").textContent=item.e.name;
+ document.getElementById("confidence").textContent="میزان اطمینان تخمینی: "+Math.round(item.p*100)+"٪";
+ document.getElementById("resultText").textContent="درصد بالا به معنی تضمین درست بودن جواب نیست.";
+ const img=document.getElementById("photo");
+ img.style.display="none";img.src="";
+ fetch("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(item.e.wiki)+"&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=600&format=json&origin=*")
+ .then(r=>r.json()).then(data=>{
+  const pages=data.query?.pages;
+  const page=pages&&Object.values(pages)[0];
+  if(page?.thumbnail?.source){img.src=page.thumbnail.source;img.style.display="block";}
+ }).catch(()=>{});
 }
-function showGuess(){
-panel('result');
-if(!pool.length){$('guess').textContent='نتوانستم حدس بزنم';$('confidence').textContent='این مورد در فهرست فعلی بازی نیست.';return}
-let item=pool[0];
-$('guess').textContent=item[0];
-$('confidence').textContent=pool.length===1?'از میان گزینه‌های موجود، فقط این مورد باقی مانده است.':'این بهترین حدس من از میان '+pool.length+' گزینه باقی‌مانده است.';
-loadImage(item[2]);
+
+function confirmGuess(correct){
+ if(correct){document.getElementById("resultText").textContent="عالی! این بار درست حدس زدم.";return;}
+ document.getElementById("result").classList.add("hide");
+ document.getElementById("correction").classList.remove("hide");
 }
-async function loadImage(title){
-let img=$('photo');
-img.classList.add('hide');
-img.removeAttribute('src');
-try{
-let url='https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title);
-let r=await fetch(url);
-if(!r.ok)throw 0;
-let d=await r.json();
-if(d.thumbnail&&d.thumbnail.source){
-img.src=d.thumbnail.source;
-img.onload=()=>img.classList.remove('hide');
+
+function saveCorrection(){
+ const name=document.getElementById("correctName").value.trim();
+ if(!name){document.getElementById("saved").textContent="لطفاً نام جواب درست را بنویس.";return;}
+ let list=JSON.parse(localStorage.getItem("genius98Corrections")||"[]");
+ list.push({wrong:lastGuess?.name||"",correct:name,date:new Date().toISOString()});
+ localStorage.setItem("genius98Corrections",JSON.stringify(list));
+ document.getElementById("saved").textContent="جواب ثبت شد: "+name+" (روی همین مرورگر ذخیره شد.)";
 }
-}catch(e){}
-}
-function correct(){
-panel('finish');
-$('finishText').textContent='یوهو! درست حدس زدم! 🎉 ممنون که بازی کردی.';
-}
-function wrong(){
-$('feedback').classList.remove('hide');
-}
-function saveFeedback(){
-let n=$('correctName').value.trim();
-panel('finish');
-$('finishText').textContent=n?'ممنون! جواب درست «'+n+'» بود. این نسخه هنوز پایگاه دانش محدودی دارد.':'ممنون از بازی!';
-}
-function beep(){
-try{
-if(!audio)audio=new AudioContext();
-let o=audio.createOscillator(),g=audio.createGain();
-o.type='sine';o.frequency.value=500+Math.random()*350;
-g.gain.value=.04;o.connect(g);g.connect(audio.destination);
-o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18);
-o.stop(audio.currentTime+.19);
-}catch(e){}
+
+function restart(){
+ document.getElementById("game").classList.add("hide");
+ document.getElementById("result").classList.add("hide");
+ document.getElementById("correction").classList.add("hide");
+ document.getElementById("start").classList.remove("hide");
 }
 </script>
 </body>

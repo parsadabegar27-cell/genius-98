@@ -4,223 +4,381 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GENIUS 98</title>
+<meta name="theme-color" content="#09091b">
+<title>GENIUS 98 | هوش حدس‌زن</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;color:#f5f3ff;
- font-family:Tahoma,Arial,sans-serif;
- background:radial-gradient(circle at 50% 0%,#29205b,#090b1c 55%,#050610);
- display:flex;justify-content:center;align-items:center;padding:18px
+ margin:0;min-height:100vh;padding:18px;
+ display:flex;justify-content:center;align-items:center;
+ background:radial-gradient(ellipse at top,#29205d,#0b0b20 60%,#05050e);
+ color:#fff;font-family:Tahoma,Arial,sans-serif
 }
 .app{
- width:100%;max-width:560px;padding:25px;border:1px solid #6255a9;
- border-radius:25px;background:#111329ef;
- box-shadow:0 0 35px #765aff35;text-align:center
+ width:100%;max-width:570px;padding:24px;
+ border:1px solid #6254a9;border-radius:25px;
+ background:#111329f2;box-shadow:0 0 40px #7861ff30;
+ text-align:center
 }
-h1{font-size:35px;margin:5px;color:#b9a5ff;text-shadow:0 0 18px #9273ff}
-.sub{color:#aaa5c9;font-size:13px}
-.progress{height:8px;background:#292747;border-radius:20px;margin:22px 0;overflow:hidden}
-#bar{height:100%;width:0;background:linear-gradient(90deg,#6b5bff,#23e5db);transition:.3s}
-#number{color:#8e83d6;font-size:13px}
+h1{font-size:35px;color:#b9a5ff;margin:5px;text-shadow:0 0 20px #987aff}
+.sub{font-size:13px;color:#aaa5c9}
+.tag{display:inline-block;margin:15px 3px;padding:7px 12px;
+ border:1px solid #51468c;border-radius:20px;color:#c7baff;font-size:12px}
+h2{color:#c3b4ff}
+.progress{height:8px;background:#292747;border-radius:20px;margin:20px 0;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#7059ff,#25e5d4);transition:.3s}
+#number{font-size:13px;color:#aaa1e8}
 #question{font-size:22px;line-height:1.9;min-height:105px;margin:20px 0}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button{
  border:1px solid #6657b9;background:#211e42;color:white;
- border-radius:14px;padding:16px 10px;font-size:16px;
+ border-radius:14px;padding:15px 9px;font-size:15px;
  font-family:inherit;cursor:pointer;transition:.2s
 }
 button:active{transform:scale(.97)}
 button:hover{background:#39306e}
-.yes{border-color:#28cda8}.no{border-color:#f16b91}
-.unknown{border-color:#8e85bb}.almost{border-color:#e4b75e}
+.yes{border-color:#28cda8}
+.no{border-color:#f16b91}
+.unknown{border-color:#8e85bb}
+.almost{border-color:#e4b75e}
+.categoryButtons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.categoryButtons button{padding:14px}
+.selected{background:#5141a5;border-color:#b8a5ff}
+#status{color:#b6b0d7;font-size:12px;margin-top:18px;line-height:1.9}
 #result{display:none}
-#result img{width:180px;height:180px;object-fit:cover;border-radius:18px;border:2px solid #8e7aff;margin:15px}
-#result h2{color:#b9a5ff}
-.small{font-size:12px;color:#aaa5c9;line-height:1.8}
+#result img{width:190px;height:190px;object-fit:cover;border-radius:20px;border:2px solid #8e7aff;margin:15px auto}
+#resultDescription{line-height:2}
+.small{font-size:12px;color:#aaa5c9;line-height:1.9}
 #restart{margin-top:20px;background:#5141a5;width:100%}
-#status{color:#b6b0d7;font-size:13px;margin-top:18px;line-height:1.8}
+#alternatives{margin:15px 0;text-align:right;font-size:13px;line-height:2}
+.alt{background:#1b1a36;border:1px solid #51468c;padding:9px 12px;border-radius:10px;margin:6px 0}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 <div class="app">
  <h1>GENIUS 98</h1>
- <div class="sub">فکر کن... من سعی می‌کنم کشفش کنم! ✨</div>
- <div id="game">
+ <div class="sub">فکر کن... من پیدایش می‌کنم! ✨</div>
+ <div class="tag">نسخه 2.0</div>
+ <div class="tag">موتور سؤال هوشمند</div>
+
+ <div id="home">
+  <h2>به چه چیزی فکر کردی؟</h2>
+  <p class="small">یک حیوان یا شخصیت را در ذهنت انتخاب کن.</p>
+  <div class="categoryButtons">
+   <button id="allBtn" class="selected" onclick="chooseCategory('all')">همه موارد 🌍</button>
+   <button id="animalBtn" onclick="chooseCategory('animal')">حیوانات 🐾</button>
+   <button id="realBtn" onclick="chooseCategory('real')">افراد واقعی 👤</button>
+   <button id="fictionBtn" onclick="chooseCategory('fiction')">شخصیت‌های خیالی 🎭</button>
+  </div>
+  <button id="startBtn" onclick="startGame()" style="width:100%;background:#5141a5">شروع بازی 🚀</button>
+  <p class="small">بانک اطلاعات اولیه محدود است و به‌مرور گسترش پیدا می‌کند.</p>
+ </div>
+
+ <div id="game" class="hidden">
   <div class="progress"><div id="bar"></div></div>
   <div id="number">سؤال اول</div>
-  <div id="question">به یک حیوان یا شخصیت فکر کن...</div>
+  <div id="question"></div>
   <div class="answers">
    <button class="yes" onclick="answer('yes')">بله</button>
    <button class="no" onclick="answer('no')">خیر</button>
    <button class="unknown" onclick="answer('unknown')">نمی‌دانم</button>
    <button class="almost" onclick="answer('almost')">تقریباً</button>
   </div>
-  <div id="status">GENIUS 98 آمادهٔ شروع است.</div>
+  <div id="status"></div>
  </div>
- <div id="result">
+
+ <div id="result" class="hidden">
   <h2 id="resultTitle"></h2>
-  <img id="resultImage" alt="تصویر نتیجه">
-  <p id="resultDescription"></p>
+  <div id="emoji" style="font-size:65px;margin:12px"></div>
+  <img id="resultImage" class="hidden" alt="تصویر نتیجه">
+  <div id="resultDescription"></div>
+  <div id="alternatives"></div>
   <p class="small" id="confidence"></p>
-  <button id="restart" onclick="restart()">بازی دوباره 🔄</button>
+  <button id="restart" onclick="backHome()">بازی دوباره 🔄</button>
  </div>
 </div>
 
 <script>
-const people = [
-["شیر","حیوان","پستاندار است",1,1,0,0,1,0,0,0,0,0,0,0,0],
-["ببر","حیوان","پستاندار است",1,1,0,0,1,0,0,0,0,0,0,0,1],
-["خرس","حیوان","پستاندار است",1,1,0,0,1,0,0,0,0,0,0,0,0],
-["گرگ","حیوان","پستاندار است",1,1,0,0,1,0,0,0,0,0,0,0,1],
-["روباه","حیوان","پستاندار است",1,1,0,0,1,0,0,0,0,0,0,0,0],
-["فیل","حیوان","پستاندار است",1,1,0,0,1,0,0,0,0,0,0,0,0],
-["زرافه","حیوان","پستاندار است",1,1,0,0,1,0,0,0,0,0,0,0,0],
-["دلفین","حیوان","پستاندار آبزی است",1,1,0,0,1,1,0,0,0,0,0,0,0],
-["نهنگ","حیوان","پستاندار آبزی است",1,1,0,0,1,1,0,0,0,0,0,0,0],
-["خفاش","حیوان","پستاندار پروازکننده است",1,1,0,0,1,0,1,0,0,0,0,0,0],
-["عقاب","حیوان","پرنده است",1,0,1,0,0,0,1,0,0,0,0,0,0],
-["پنگوئن","حیوان","پرنده است",1,0,1,0,0,1,0,0,0,0,0,0,0],
-["طوطی","حیوان","پرنده است",1,0,1,0,0,0,1,0,0,0,0,0,0],
-["مار","حیوان","خزنده است",1,0,0,1,0,0,0,0,0,0,0,0,0],
-["تمساح","حیوان","خزنده است",1,0,0,1,0,1,0,0,0,0,0,0,0],
-["لاک‌پشت","حیوان","خزنده است",1,0,0,1,0,1,0,0,0,0,0,0,0],
-["قورباغه","حیوان","دوزیست است",1,0,0,0,0,1,0,0,0,0,0,0,0],
-["کوسه","حیوان","ماهی است",1,0,0,0,0,1,0,0,0,0,0,0,0],
-["اختاپوس","حیوان","آبزی بی‌مهره است",1,0,0,0,0,1,0,0,0,0,0,0,0],
-["پروانه","حیوان","حشره است",1,0,0,0,0,0,1,0,0,0,0,0,0],
-["زنبور","حیوان","حشره است",1,0,0,0,0,0,1,0,0,0,0,0,0],
-["عنکبوت","حیوان","بندپا است",1,0,0,0,0,0,0,0,0,0,0,0,0],
-["تی‌رکس","حیوان","دایناسور است",1,0,0,0,0,0,0,1,0,0,0,0,0],
-["استگوسوروس","حیوان","دایناسور است",1,0,0,0,0,0,0,1,0,0,0,0,0],
-["انسان","حیوان","پستاندار است",1,1,0,0,1,0,0,0,0,0,0,0,0],
-["آلبرت اینشتین","شخصیت واقعی","دانشمند بود",0,0,0,0,0,0,0,0,1,0,0,0,0],
-["ماری کوری","شخصیت واقعی","دانشمند بود",0,0,0,0,0,0,0,0,1,0,0,0,0],
-["لئوناردو داوینچی","شخصیت واقعی","هنرمند و مخترع بود",0,0,0,0,0,0,0,0,1,0,0,0,0],
-["کریستیانو رونالدو","شخصیت واقعی","فوتبالیست است",0,0,0,0,0,0,0,0,1,0,1,0,0],
-["لیونل مسی","شخصیت واقعی","فوتبالیست است",0,0,0,0,0,0,0,0,1,0,1,0,0],
-["نلسون ماندلا","شخصیت واقعی","رهبر سیاسی بود",0,0,0,0,0,0,0,0,1,0,0,0,0],
-["هری پاتر","شخصیت خیالی","جادوگر است",0,0,0,0,0,0,0,0,0,1,0,0,0],
-["بتمن","شخصیت خیالی","قهرمان داستانی است",0,0,0,0,0,0,0,0,0,1,0,0,0],
-["سوپرمن","شخصیت خیالی","قهرمان داستانی است",0,0,0,0,0,0,0,0,0,1,0,0,0],
-["میکی‌ماوس","شخصیت خیالی","شخصیت کارتونی است",0,0,0,0,0,0,0,0,0,1,0,0,0,0],
-["باب‌اسفنجی","شخصیت خیالی","شخصیت کارتونی است",0,0,0,0,0,1,0,0,0,1,0,0,0],
-["شرک","شخصیت خیالی","شخصیت کارتونی است",0,0,0,0,0,0,0,0,0,1,0,0,0,0],
-["مرد عنکبوتی","شخصیت خیالی","قهرمان داستانی است",0,0,0,0,0,0,0,0,0,1,0,0,0]
+const traits = [
+ ["animal","آیا حیوان است؟"],
+ ["human","آیا انسان است؟"],
+ ["mammal","آیا پستاندار است؟"],
+ ["bird","آیا پرنده است؟"],
+ ["reptile","آیا خزنده است؟"],
+ ["amphibian","آیا دوزیست است؟"],
+ ["fish","آیا ماهی است؟"],
+ ["insect","آیا حشره است؟"],
+ ["arachnid","آیا از خانواده عنکبوتیان است؟"],
+ ["dinosaur","آیا دایناسور است؟"],
+ ["aquatic","آیا در آب زندگی می‌کند؟"],
+ ["flies","آیا می‌تواند پرواز کند؟"],
+ ["domestic","آیا حیوان اهلی است؟"],
+ ["carnivore","آیا گوشت‌خوار است؟"],
+ ["herbivore","آیا گیاه‌خوار است؟"],
+ ["extinct","آیا منقرض شده است؟"],
+ ["real","آیا یک شخصیت واقعی است؟"],
+ ["fiction","آیا شخصیت خیالی است؟"],
+ ["animated","آیا در انیمیشن یا کارتون حضور دارد؟"],
+ ["movie","آیا در فیلم حضور دارد؟"],
+ ["anime","آیا شخصیت انیمه است؟"],
+ ["superhero","آیا ابرقهرمان است؟"],
+ ["wizard","آیا جادوگر است؟"],
+ ["actor","آیا بازیگر است؟"],
+ ["singer","آیا خواننده است؟"],
+ ["athlete","آیا ورزشکار است؟"],
+ ["footballer","آیا فوتبالیست است؟"],
+ ["scientist","آیا دانشمند است؟"],
+ ["historical","آیا شخصیت تاریخی است؟"],
+ ["game","آیا شخصیت بازی ویدئویی است؟"],
+ ["alive","آیا امروزه زنده است؟"],
+ ["male","آیا شخصیت مرد است؟"],
+ ["female","آیا شخصیت زن است؟"],
+ ["wild","آیا در طبیعت وحشی زندگی می‌کند؟"],
+ ["large","آیا جثه بزرگی دارد؟"]
 ];
 
-const questions = [
-["آیا موجود زنده است؟",3],
-["آیا پستاندار است؟",4],
-["آیا پرنده است؟",5],
-["آیا خزنده است؟",6],
-["آیا در آب زندگی می‌کند یا بیشتر وقتش را در آب می‌گذراند؟",7],
-["آیا می‌تواند پرواز کند؟",8],
-["آیا دایناسور است؟",9],
-["آیا یک شخصیت واقعی انسانی است؟",10],
-["آیا شخصیت خیالی یا کارتونی است؟",11],
-["آیا فوتبالیست است؟",12],
-["آیا خزدار است؟",13],
-["آیا شکارچی است؟",14],
-["آیا از انسان بزرگ‌تر است؟",15],
-["آیا امروزه وجود دارد؟",16],
-["آیا در خشکی زندگی می‌کند؟",17],
-["آیا بال دارد؟",18],
-["آیا چهار پا دارد؟",19],
-["آیا گوشت‌خوار است؟",20],
-["آیا در داستان‌ها یا فیلم‌ها حضور دارد؟",21],
-["آیا توانایی خاص یا قدرت غیرعادی دارد؟",22]
+function makeItem(name,category,desc,wiki,emoji,keys){
+ let t={};
+ traits.forEach(x=>t[x[0]]=false);
+ keys.forEach(k=>t[k]=true);
+ return {name,category,desc,wiki,emoji,t};
+}
+
+const database=[
+makeItem("شیر","animal","پستاندار و گوشت‌خوار","Lion","🦁",["animal","mammal","carnivore","wild","large","alive","male"]),
+makeItem("ببر","animal","پستاندار و شکارچی","Tiger","🐯",["animal","mammal","carnivore","wild","large","alive"]),
+makeItem("خرس","animal","پستاندار","Bear","🐻",["animal","mammal","wild","large","alive","carnivore"]),
+makeItem("گرگ","animal","پستاندار و گوشت‌خوار","Wolf","🐺",["animal","mammal","carnivore","wild","alive"]),
+makeItem("روباه","animal","پستاندار","Fox","🦊",["animal","mammal","carnivore","wild","alive"]),
+makeItem("فیل","animal","پستاندار گیاه‌خوار","Elephant","🐘",["animal","mammal","herbivore","wild","large","alive"]),
+makeItem("زرافه","animal","پستاندار گیاه‌خوار","Giraffe","🦒",["animal","mammal","herbivore","wild","large","alive"]),
+makeItem("دلفین","animal","پستاندار آبزی","Dolphin","🐬",["animal","mammal","aquatic","wild","alive"]),
+makeItem("نهنگ","animal","پستاندار آبزی","Whale","🐋",["animal","mammal","aquatic","wild","large","alive"]),
+makeItem("خفاش","animal","پستاندار پروازکننده","Bat","🦇",["animal","mammal","flies","wild","alive"]),
+makeItem("عقاب","animal","پرنده شکاری","Eagle","🦅",["animal","bird","flies","carnivore","wild","alive"]),
+makeItem("پنگوئن","animal","پرنده آبزی","Penguin","🐧",["animal","bird","aquatic","wild","alive"]),
+makeItem("طوطی","animal","پرنده","Parrot","🦜",["animal","bird","flies","alive"]),
+makeItem("جغد","animal","پرنده شکاری","Owl","🦉",["animal","bird","flies","carnivore","wild","alive"]),
+makeItem("مار","animal","خزنده","Snake","🐍",["animal","reptile","carnivore","wild","alive"]),
+makeItem("تمساح","animal","خزنده آبزی","Crocodile","🐊",["animal","reptile","aquatic","carnivore","wild","large","alive"]),
+makeItem("لاک‌پشت","animal","خزنده","Turtle","🐢",["animal","reptile","aquatic","alive"]),
+makeItem("قورباغه","animal","دوزیست","Frog","🐸",["animal","amphibian","aquatic","wild","alive"]),
+makeItem("کوسه","animal","ماهی شکارچی","Shark","🦈",["animal","fish","aquatic","carnivore","wild","alive","large"]),
+makeItem("اختاپوس","animal","آبزی بی‌مهره","Octopus","🐙",["animal","aquatic","carnivore","wild","alive"]),
+makeItem("پروانه","animal","حشره پروازکننده","Butterfly","🦋",["animal","insect","flies","alive"]),
+makeItem("زنبور","animal","حشره","Bee","🐝",["animal","insect","flies","alive"]),
+makeItem("عنکبوت","animal","از خانواده عنکبوتیان","Spider","🕷️",["animal","arachnid","carnivore","wild","alive"]),
+makeItem("مورچه","animal","حشره","Ant","Ant","🐜",["animal","insect","alive"]),
+makeItem("تی‌رکس","animal","دایناسور گوشت‌خوار","Tyrannosaurus","🦖",["animal","dinosaur","carnivore","extinct","large"]),
+makeItem("استگوسوروس","animal","دایناسور گیاه‌خوار","Stegosaurus","🦕",["animal","dinosaur","herbivore","extinct","large"]),
+makeItem("اسب","animal","پستاندار گیاه‌خوار","Horse","🐎",["animal","mammal","herbivore","domestic","alive"]),
+makeItem("گربه","animal","پستاندار اهلی","Cat","🐈",["animal","mammal","carnivore","domestic","alive"]),
+makeItem("سگ","animal","پستاندار اهلی","Dog","🐕",["animal","mammal","carnivore","domestic","alive"]),
+makeItem("خرگوش","animal","پستاندار گیاه‌خوار","Rabbit","🐇",["animal","mammal","herbivore","domestic","alive"]),
+makeItem("پاندا","animal","پستاندار","Giant_panda","🐼",["animal","mammal","herbivore","wild","alive"]),
+makeItem("کانگورو","animal","پستاندار","Kangaroo","🦘",["animal","mammal","herbivore","wild","alive"]),
+makeItem("تمساح نیل","animal","خزنده بزرگ","Nile_crocodile","🐊",["animal","reptile","aquatic","carnivore","wild","large","alive"]),
+
+makeItem("آلبرت اینشتین","real","فیزیک‌دان مشهور","Albert_Einstein","🧑‍🔬",["human","real","scientist","historical","male"]),
+makeItem("ماری کوری","real","دانشمند مشهور","Marie_Curie","👩‍🔬",["human","real","scientist","historical","female"]),
+makeItem("لئوناردو داوینچی","real","هنرمند و مخترع","Leonardo_da_Vinci","🎨",["human","real","historical","male"]),
+makeItem("کریستیانو رونالدو","real","فوتبالیست","Cristiano_Ronaldo","⚽",["human","real","athlete","footballer","alive","male"]),
+makeItem("لیونل مسی","real","فوتبالیست","Lionel_Messi","⚽",["human","real","athlete","footballer","alive","male"]),
+makeItem("تام کروز","real","بازیگر","Tom_Cruise","🎬",["human","real","actor","alive","male"]),
+makeItem("اما واتسون","real","بازیگر","Emma_Watson","🎬",["human","real","actor","alive","female"]),
+makeItem("تایلور سوئیفت","real","خواننده","Taylor_Swift","🎤",["human","real","singer","alive","female"]),
+makeItem("مایکل جکسون","real","خواننده","Michael_Jackson","🎤",["human","real","singer","historical","male"]),
+makeItem("نلسون ماندلا","real","رهبر تاریخی","Nelson_Mandela","🌍",["human","real","historical","male"]),
+makeItem("چارلز داروین","real","دانشمند","Charles_Darwin","🔬",["human","real","scientist","historical","male"]),
+makeItem("آدا لاولیس","real","ریاضی‌دان","Ada_Lovelace","💻",["human","real","scientist","historical","female"]),
+makeItem("باراک اوباما","real","سیاستمدار","Barack_Obama","🏛️",["human","real","alive","male"]),
+makeItem("شکیرا","real","خواننده","Shakira","🎤",["human","real","singer","alive","female"]),
+makeItem("جکی چان","real","بازیگر","Jackie_Chan","🥋",["human","real","actor","alive","male"]),
+
+makeItem("هری پاتر","fiction","جادوگر داستانی","Harry_Potter","🪄",["human","fiction","movie","wizard","male"]),
+makeItem("بتمن","fiction","ابرقهرمان","Batman","🦇",["human","fiction","movie","superhero","male"]),
+makeItem("سوپرمن","fiction","ابرقهرمان","Superman","🦸",["human","fiction","movie","superhero","male"]),
+makeItem("مرد عنکبوتی","fiction","ابرقهرمان","Spider-Man","🕸️",["human","fiction","movie","superhero","male"]),
+makeItem("زن شگفت‌انگیز","fiction","ابرقهرمان","Wonder_Woman","🦸‍♀️",["human","fiction","movie","superhero","female"]),
+makeItem("میکی ماوس","fiction","شخصیت کارتونی","Mickey_Mouse","🐭",["fiction","animated"]),
+makeItem("باب اسفنجی","fiction","شخصیت کارتونی","SpongeBob_SquarePants","🧽",["fiction","animated","movie","aquatic"]),
+makeItem("شرک","fiction","شخصیت انیمیشنی","Shrek","🟢",["fiction","animated","movie","male"]),
+makeItem("السـا","fiction","شخصیت انیمیشنی","Elsa_(Frozen)","❄️",["human","fiction","animated","movie","female"]),
+makeItem("موانا","fiction","شخصیت انیمیشنی","Moana_(Disney_character)","🌊",["human","fiction","animated","movie","female"]),
+makeItem("پیکاچو","fiction","شخصیت انیمه و بازی","Pikachu","⚡",["fiction","animated","anime","game"]),
+makeItem("ناروتو","fiction","شخصیت انیمه","Naruto_Uzumaki","🍥",["human","fiction","animated","anime","male"]),
+makeItem("گوکو","fiction","شخصیت انیمه","Goku","🐉",["human","fiction","animated","anime","male"]),
+makeItem("لوفی","fiction","شخصیت انیمه","Monkey_D._Luffy","🏴‍☠️",["human","fiction","animated","anime","male"]),
+makeItem("ماریو","fiction","شخصیت بازی ویدئویی","Mario","🍄",["human","fiction","game","male"]),
+makeItem("سونیک","fiction","شخصیت بازی ویدئویی","Sonic_the_Hedgehog","💨",["fiction","game","male"]),
+makeItem("تام و جری","fiction","شخصیت کارتونی","Tom_and_Jerry","🐱",["fiction","animated","movie"]),
+makeItem("دارت ویدر","fiction","شخصیت فیلم","Darth_Vader","🌌",["human","fiction","movie","male"]),
+makeItem("یودا","fiction","شخصیت فیلم","Yoda","🌟",["fiction","movie","male"]),
+makeItem("هالک","fiction","ابرقهرمان","Hulk","💚",["human","fiction","movie","superhero","male"])
 ];
 
-let candidates=[], history=[], asked=[], questionCount=0;
+let selectedCategory="all";
+let candidates=[];
+let logScores=[];
+let asked=[];
+let questionCount=0;
 let currentQuestion=-1;
+let informativeAnswers=0;
+let lastWeights=[];
 
-function start(){
- candidates=people.map((p,i)=>({i,score:0}));
- history=[];asked=[];questionCount=0;
- document.getElementById("game").style.display="block";
- document.getElementById("result").style.display="none";
+function chooseCategory(cat){
+ selectedCategory=cat;
+ ["allBtn","animalBtn","realBtn","fictionBtn"].forEach(id=>document.getElementById(id).classList.remove("selected"));
+ const ids={all:"allBtn",animal:"animalBtn",real:"realBtn",fiction:"fictionBtn"};
+ document.getElementById(ids[cat]).classList.add("selected");
+}
+
+function startGame(){
+ candidates=database.map((x,i)=>i).filter(i=>selectedCategory==="all"||database[i].category===selectedCategory);
+ logScores=candidates.map(()=>0);
+ asked=[];
+ questionCount=0;
+ informativeAnswers=0;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ document.getElementById("resultImage").classList.add("hidden");
  nextQuestion();
+}
+
+function normalizedWeights(){
+ if(!logScores.length)return [];
+ let max=Math.max(...logScores);
+ let raw=logScores.map(x=>Math.exp(x-max));
+ let sum=raw.reduce((a,b)=>a+b,0);
+ return raw.map(x=>x/sum);
+}
+
+function entropy(p){
+ if(p<=0||p>=1)return 0;
+ return -p*Math.log2(p)-(1-p)*Math.log2(1-p);
 }
 
 function nextQuestion(){
- if(candidates.length===1 && questionCount>=8){
-  showResult(candidates[0].i);return;
- }
- let best=-1,bestScore=-1;
- for(let q=0;q<questions.length;q++){
+ const weights=normalizedWeights();
+ lastWeights=weights;
+ if(!weights.length){showUncertain();return;}
+
+ let best=-1,bestScore=0;
+ for(let q=0;q<traits.length;q++){
   if(asked.includes(q))continue;
-  let yes=0,no=0;
-  candidates.forEach(c=>{
-   let v=people[c.i][questions[q][1]];
-   if(v===1)yes++;else no++;
+  const key=traits[q][0];
+  let pYes=0;
+  candidates.forEach((id,j)=>{
+   if(database[id].t[key])pYes+=weights[j];
   });
-  if(yes===0||no===0)continue;
-  let score=Math.min(yes,no);
+  const score=entropy(pYes);
   if(score>bestScore){bestScore=score;best=q;}
  }
- if(best===-1){
-  if(candidates.length===1 && questionCount>=8)showResult(candidates[0].i);
-  else showUncertain();
+
+ const bestIndex=weights.indexOf(Math.max(...weights));
+ const confidence=weights[bestIndex]||0;
+
+ if(confidence>=0.997 && informativeAnswers>=8){
+  showResult(candidates[bestIndex],confidence);
   return;
  }
+
+ if(best===-1||bestScore<0.015){
+  showUncertain();
+  return;
+ }
+
  currentQuestion=best;
  asked.push(best);
- document.getElementById("question").textContent=questions[best][0];
- document.getElementById("number").textContent="سؤال شمارهٔ "+(questionCount+1);
- document.getElementById("bar").style.width=Math.min(95,questionCount*5)+"%";
- document.getElementById("status").textContent="تعداد گزینه‌های باقی‌مانده: "+candidates.length;
+ questionCount++;
+ document.getElementById("question").textContent=traits[best][1];
+ document.getElementById("number").textContent="سؤال شماره "+questionCount;
+ document.getElementById("bar").style.width=Math.min(96,questionCount*3)+"%";
+ document.getElementById("status").textContent=
+  "گزینه‌های بررسی‌شده: "+candidates.length+
+  " | سؤال‌های باقی‌مانده: "+(traits.length-asked.length);
 }
 
 function answer(a){
- const idx=questions[currentQuestion][1];
+ if(currentQuestion<0)return;
+ const key=traits[currentQuestion][0];
+
  if(a!=="unknown"){
-  candidates=candidates.map(c=>{
-   let v=people[c.i][idx],score=c.score;
-   if(a==="yes")score+=v===1?2:-3;
-   if(a==="no")score+=v===0?2:-3;
-   if(a==="almost")score+=v===1?1:-1;
-   return {...c,score};
-  }).filter(c=>c.score>=-2);
- }
- history.push(a);questionCount++;
- if(candidates.length===0){
-  showUncertain("جواب‌ها با اطلاعات فعلی بانک من جور درنیامدند.");
-  return;
+  informativeAnswers++;
+  candidates.forEach((id,j)=>{
+   const yes=database[id].t[key];
+   let probability;
+   if(a==="yes")probability=yes?0.96:0.04;
+   else if(a==="no")probability=yes?0.04:0.96;
+   else probability=yes?0.72:0.28;
+   logScores[j]+=Math.log(probability);
+  });
  }
  nextQuestion();
 }
 
-function showResult(i){
- document.getElementById("game").style.display="none";
- document.getElementById("result").style.display="block";
- document.getElementById("resultTitle").textContent="فکر کنم جواب تو اینه:";
+function showResult(id,confidence){
+ const item=database[id];
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("resultTitle").textContent="یک حدس خیلی قوی دارم! 🎯";
+ document.getElementById("emoji").textContent=item.emoji;
  document.getElementById("resultDescription").innerHTML=
-  "<strong>"+people[i][0]+"</strong><br>"+people[i][1]+" — "+people[i][2];
- document.getElementById("resultImage").style.display="inline-block";
- document.getElementById("resultImage").src=
-  "https://en.wikipedia.org/wiki/Special:FilePath/"+encodeURIComponent(people[i][0].replaceAll(" ","_"))+".jpg";
+  "<h2>"+item.name+"</h2><p>"+item.desc+"</p>";
  document.getElementById("confidence").textContent=
-  "این نتیجه بر اساس پاسخ‌های تو و اطلاعات موجود در بانک بازی انتخاب شده؛ تضمین ۱۰۰٪ نیست.";
+  "میزان تطبیق محاسبه‌شده: "+(confidence*100).toFixed(2)+
+  "٪ — این عدد احتمال واقعی یا تضمین صددرصدی نیست.";
  document.getElementById("bar").style.width="100%";
+ loadImage(item);
+ document.getElementById("alternatives").innerHTML="";
 }
 
-function showUncertain(message){
- document.getElementById("game").style.display="none";
- document.getElementById("result").style.display="block";
+async function loadImage(item){
+ const img=document.getElementById("resultImage");
+ img.classList.add("hidden");
+ try{
+  const url="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(item.wiki);
+  const response=await fetch(url);
+  if(!response.ok)return;
+  const data=await response.json();
+  if(data.thumbnail&&data.thumbnail.source){
+   img.src=data.thumbnail.source;
+   img.classList.remove("hidden");
+  }
+ }catch(e){}
+}
+
+function showUncertain(){
+ const weights=normalizedWeights();
+ let order=weights.map((w,j)=>({w,id:candidates[j]})).sort((a,b)=>b.w-a.w).slice(0,5);
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
  document.getElementById("resultTitle").textContent="هنوز مطمئن نیستم! 🤔";
- document.getElementById("resultImage").style.display="none";
+ document.getElementById("emoji").textContent="🧠";
+ document.getElementById("resultImage").classList.add("hidden");
  document.getElementById("resultDescription").textContent=
-  message || "اطلاعات کافی برای یک حدس قطعی ندارم. نمی‌خواهم جواب اشتباه را به‌عنوان پاسخ قطعی اعلام کنم.";
+  "سؤال‌های تمایزبخش موجود تمام شده‌اند یا اطلاعات بانک برای تشخیص کافی نیست. نمی‌خواهم یک حدس را قطعی اعلام کنم.";
  document.getElementById("confidence").textContent=
-  "گزینه‌های باقی‌مانده: "+candidates.length+" | سؤال‌های پرسیده‌شده: "+questionCount;
+  "تعداد سؤال‌ها: "+questionCount+
+  " | این بانک اطلاعاتی هنوز کامل نیست.";
+ const box=document.getElementById("alternatives");
+ box.innerHTML="<p>گزینه‌های نزدیک:</p>";
+ order.forEach(x=>{
+  const div=document.createElement("div");
+  div.className="alt";
+  div.textContent=database[x.id].emoji+" "+database[x.id].name;
+  box.appendChild(div);
+ });
 }
 
-function restart(){
- document.getElementById("resultImage").style.display="inline-block";
- start();
+function backHome(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("bar").style.width="0";
 }
-start();
 </script>
 </body>
 </html>
